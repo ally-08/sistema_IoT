@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f0e9;
+  --card: #fffdf8;
+  --ink: #242d28;
+  --muted: #55665e;
+  --line: #d9dfd5;
+  --green: #205945;
+  --soft: #e0eee4;
+  --amber: #8c451d;
+  --wash: #f8e9d5;
+  font-family: "Segoe UI",sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.mast,main {
+  max-width: 1160px;
+  margin: auto;
+  padding-inline: 32px;
+}
+
+.mast {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 26px;
+}
+
+.tag {
+  margin-left: auto;
+  background: var(--wash);
+  color: var(--amber);
+  padding: 6px 12px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  padding-block: 44px 32px;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1 {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: clamp(40px,6vw,64px);
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.intro p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.connection {
+  text-align: right;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#connection {
+  font-weight: 700;
+  color: var(--amber);
+}
+
+#connection[data-state=online] {
+  color: var(--green);
+}
+
+#connection::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: start;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.sensors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sensor,.control {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.sensor {
+  padding: 20px;
+  min-height: 136px;
+}
+
+.sensor h3,.device h3 {
+  font-size: 15px;
+}
+
+.sensor p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sensor output {
+  display: block;
+  font-size: clamp(20px,3vw,32px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  margin-block: 8px 2px;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.control {
+  padding: 20px;
+}
+
+.device {
+  display: grid;
+  grid-template-columns: minmax(100px,1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.device p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--green);
+  padding-inline: 10px;
+  cursor: pointer;
+}
+
+button:first-child {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(.92);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.feedback {
+  grid-column: 1/-1;
+  min-height: 18px;
+}
+
+.feedback[data-kind=error] {
+  color: var(--amber);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .mast,main {
+    padding-inline: 20px;
+  }
+}
+
+@media(max-width:500px) {
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    padding-block: 32px 24px;
+  }
+  .connection {
+    text-align: left;
+  }
+  .sensor {
+    padding: 16px;
+  }
+  .control {
+    padding: 16px;
+  }
+}
