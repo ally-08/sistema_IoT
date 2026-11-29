@@ -4,7 +4,7 @@ El frontend (`index.html`, `styles.css`, `app.js`) ya está en el servidor y NO 
 
 Flujo: navegador → Nginx (80) → Node-RED (`nodered`:1880, `/api/`) → Mosquitto (1883) → ESP32 (Wokwi)
 
-## Contrato que usa tu app.js
+## App.js
 
 - `GET /api/estado` → `{ sensores: { dht22:{temperatura,humedad,recibido}, ambiente:{presencia,luz,gas,recibido} }, actuadores: { luz|ventilador|buzzer|servo: {encendida,modo,id,recibido} } }`
 - `POST /api/actuadores/<dispositivo>` con `{ id, modo: "manual"|"automatico", encendida }` → responde **202**
